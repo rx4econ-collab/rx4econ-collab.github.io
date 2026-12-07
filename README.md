@@ -65,7 +65,7 @@
 
 ## Advisory & Collaboration
 
-- **Research & Consulting:** 지자체 중장기 발전계획, 신규 국비사업 기획·타당성 분석, UN SDGs 예산 매핑 및 지속가능성 진단
-- **Email:** `your.email@domain.com`
+- **Research & Consulting:** 지자체 중장기 발전계획, 신규 국책사업 기획·타당성 분석, UN SDGs 예산 매핑 및 지속가능성 진단
+- **Email:** `rx4econ@gmail.com`
 - **Portfolio / Blog:** `[Quarto 또는 GitHub Pages 링크]`
 - **LinkedIn / Google Scholar:** `[프로필 링크]`
