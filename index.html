@@ -1,7 +1,1239 @@
-<html>
-  
-  <head>
-    <title> 안녕하세요! 이강진 홈페이지 입니다. </title>
-  </head>
-  <body> 안녕하세요~</body>
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이강진 (Kangjin Lee) | Policy Economist & Regional Data Scientist</title>
+  <meta name="description" content="Evidence-Based Policy Research, Regional Macroeconomic & I-O Modeling, Geospatial & Python Analytics." />
+
+  <!-- Google Fonts: Inter, Merriweather, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            teal: {
+              600: '#0D9488',
+              700: '#0F766E',
+              50: '#F0FDFA',
+            },
+            gold: {
+              600: '#D97706',
+              50: '#FFFBEB',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Merriweather"', '"Noto Sans KR"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-[#334155] font-sans antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Name -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-serif font-bold text-sm tracking-tight group-hover:bg-[#0D9488] transition-colors">
+            KL
+          </div>
+          <div class="leading-tight">
+            <span class="block font-bold text-[#0F172A] text-sm sm:text-base tracking-tight" data-i18n="nav.name">이강진</span>
+            <span class="block text-[11px] text-slate-500 font-medium tracking-wide uppercase">Policy Economist</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#competencies" class="hover:text-[#0D9488] transition-colors" data-i18n="nav.competencies">핵심 역량</a>
+          <a href="#projects" class="hover:text-[#0D9488] transition-colors" data-i18n="nav.projects">대표 프로젝트</a>
+          <a href="#stack" class="hover:text-[#0D9488] transition-colors" data-i18n="nav.stack">기술 스택</a>
+          <a href="#experience" class="hover:text-[#0D9488] transition-colors" data-i18n="nav.experience">경력 및 자문</a>
+          <a href="#contact" class="hover:text-[#0D9488] transition-colors" data-i18n="nav.contact">자문 및 문의</a>
+        </nav>
+
+        <!-- Right Controls: Bilingual Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <!-- KR / EN Toggle -->
+          <div class="inline-flex items-center rounded-lg bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language Toggle">
+            <button id="btn-lang-kr" type="button" onclick="setLanguage('kr')" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-[#0F172A] text-white shadow-sm">
+              KR
+            </button>
+            <button id="btn-lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-[#0F172A]">
+              EN
+            </button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#competencies" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0D9488]" data-i18n="nav.competencies">핵심 역량</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0D9488]" data-i18n="nav.projects">대표 프로젝트</a>
+      <a href="#stack" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0D9488]" data-i18n="nav.stack">기술 스택</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0D9488]" data-i18n="nav.experience">경력 및 자문</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0D9488]" data-i18n="nav.contact">자문 및 문의</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-[#F8FAFC] pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/70">
+    <!-- Subtle decorative grid background -->
+    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left: Identity, Bio, CTAs -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-[#0D9488] text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-[#0D9488] animate-pulse"></span>
+            <span data-i18n="hero.badge">Policy Economist &amp; Regional Data Scientist</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] tracking-tight leading-tight">
+              <span data-i18n="hero.name">이강진</span>
+              <span class="block sm:inline text-xl sm:text-2xl lg:text-3xl font-normal text-slate-500 sm:ml-2" data-i18n="hero.nameSub">Kangjin Lee</span>
+            </h1>
+            <p class="text-sm sm:text-base font-semibold text-[#0D9488] tracking-wide" data-i18n="hero.subtitle">
+              Evidence-Based Policy Research &nbsp;|&nbsp; Regional Macroeconomic &amp; I-O Modeling &nbsp;|&nbsp; Geospatial &amp; Python Analytics
+            </p>
+          </div>
+
+          <p class="text-slate-600 text-base leading-relaxed max-w-xl" data-i18n="hero.bio">
+            지자체·공공기관·국제기구(OECD, ADB, World Bank 등)를 대상으로 데이터 기반 정책 설계, 사업 경제적 타당성 분석, 지역 거시·산업연관모형(I-O) 구축 및 AI 기반 데이터 파이프라인을 수행합니다. 경제학 이론과 계량·공간 분석을 결합해 실행 가능한 정책 대안을 도출합니다.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#1E293B] shadow-sm transition-all">
+              <span data-i18n="hero.ctaProjects">대표 프로젝트</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-[#0F172A] border border-slate-300 text-sm font-semibold hover:border-[#0D9488] hover:text-[#0D9488] shadow-sm transition-all">
+              <span data-i18n="hero.ctaContact">자문 및 문의</span>
+            </a>
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Mini-Dashboard Preview (Chart.js) -->
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-5 sm:p-6">
+            <!-- Card Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <h2 id="chart-title" class="text-sm sm:text-base font-bold text-[#0F172A]" data-i18n="chart.titleIndex">지역 경기종합지수 (동행 vs. 선행)</h2>
+                <p id="chart-subtitle" class="text-xs text-slate-500 mt-0.5" data-i18n="chart.subIndex">계절조정 순환변동치 추이 (기준선 = 100)</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[#D97706] text-[11px] font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span data-i18n="chart.badge">Synthetic Data Sample</span>
+              </span>
+            </div>
+
+            <!-- Interactive Chart Mode Switcher -->
+            <div class="flex items-center gap-2 mt-4 mb-3">
+              <button id="tab-chart-index" type="button" onclick="switchChart('index')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white transition-all" data-i18n="chart.tabIndex">
+                경기종합지수
+              </button>
+              <button id="tab-chart-did" type="button" onclick="switchChart('did')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-i18n="chart.tabDid">
+                정책효과 DID 추이
+              </button>
+            </div>
+
+            <!-- Chart Canvas Container -->
+            <div class="relative w-full h-60 sm:h-64">
+              <canvas id="heroChart"></canvas>
+            </div>
+
+            <!-- Mini KPI Footer -->
+            <div class="grid grid-cols-3 gap-3 pt-4 mt-4 border-t border-slate-100 text-center">
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium" data-i18n="chart.kpi1Label">산업연관 부문</span>
+                <span class="block text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">33 Sectors</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium" data-i18n="chart.kpi2Label">추정 순효과 (DID)</span>
+                <span class="block text-sm sm:text-base font-bold text-[#0D9488] mt-0.5">+11.4%p</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-2.5">
+                <span class="block text-[11px] text-slate-500 font-medium" data-i18n="chart.kpi3Label">분석 파이프라인</span>
+                <span class="block text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">Python · GIS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CORE COMPETENCIES ==================== -->
+  <section id="competencies" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488]" data-i18n="comp.eyebrow">Core Competencies</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2" data-i18n="comp.title">핵심 연구 및 분석 역량</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="comp.desc">
+        거시경제 모형부터 공간계량, AI 자동화까지 공공 정책의 전 주기를 정량적으로 지원합니다.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Competency 1 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-500/40 transition-all">
+        <div class="w-11 h-11 rounded-lg bg-[#0F172A] text-white flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[#0F172A]" data-i18n="comp.c1Title">지역거시 · 산업연관분석</h3>
+        <p class="text-xs font-semibold text-[#0D9488] mt-1 mb-3">Regional Macro &amp; Input-Output Modeling</p>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comp.c1Desc">
+          FLQ·RAS 수렴 기법을 활용한 기초지자체 단위 산업연관표(I-O) 세분화, 주요 정책·공약의 생산·부가가치·고용·지방세수 파급효과 추정, 지역 경기종합지수(동행·선행) 및 조기경보지표를 개발합니다.
+        </p>
+      </div>
+
+      <!-- Competency 2 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-500/40 transition-all">
+        <div class="w-11 h-11 rounded-lg bg-[#0D9488] text-white flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[#0F172A]" data-i18n="comp.c2Title">정책평가 · 계량경제</h3>
+        <p class="text-xs font-semibold text-[#0D9488] mt-1 mb-3">Policy Evaluation &amp; Econometrics</p>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comp.c2Desc">
+          이중차분법(DID), 성향점수매칭(PSM), 회귀불연속설계(RDD) 등 준실험적 인과추론으로 정책 순효과를 검증하며, 국비·지자체 사업의 경제적 타당성(B/C, NPV, IRR) 및 가구 소득분위별 후생 시뮬레이션을 수행합니다.
+        </p>
+      </div>
+
+      <!-- Competency 3 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-500/40 transition-all">
+        <div class="w-11 h-11 rounded-lg bg-[#0F172A] text-white flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[#0F172A]" data-i18n="comp.c3Title">공간분석 · 상권진단</h3>
+        <p class="text-xs font-semibold text-[#0D9488] mt-1 mb-3">Geospatial &amp; Commercial District Analysis</p>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comp.c3Desc">
+          QGIS 및 GeoPandas 기반 공간계량·입지 분석, 허프(Huff) 중력모형 및 헤도닉(Hedonic) 가격모형, 입지계수(LQ) 분석을 통해 대규모 도시개발 파급효과와 소상공인·골목상권 생태계를 정밀 진단합니다.
+        </p>
+      </div>
+
+      <!-- Competency 4 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-500/40 transition-all">
+        <div class="w-11 h-11 rounded-lg bg-[#D97706] text-white flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-[#0F172A]" data-i18n="comp.c4Title">데이터 파이프라인 · AI</h3>
+        <p class="text-xs font-semibold text-[#0D9488] mt-1 mb-3">Data Pipelines &amp; AI Automation</p>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comp.c4Desc">
+          공공데이터포털·통계청 MDIS OpenAPI 자동 수집(ETL), SPSS(.sav) 대용량 마이크로데이터 처리, LangChain·LangGraph·FastAPI 기반 LLM 정책 리서치 및 보고서 자동화 파이프라인을 구축합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PROJECTS ==================== -->
+  <section id="projects" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488]" data-i18n="proj.eyebrow">Featured Projects</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2" data-i18n="proj.title">대표 연구 및 분석 프로젝트</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="proj.desc">
+            각 카드를 클릭하면 연구 목적, 방법론, 정량적 분석 결과 및 합성 데이터 안내를 포함한 요약 보고서(Executive Summary)를 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0F172A] text-white transition-all" data-i18n="proj.fAll">전체</button>
+          <button type="button" onclick="filterProjects('macro')" data-filter="macro" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-i18n="proj.fMacro">거시 · I-O</button>
+          <button type="button" onclick="filterProjects('econometrics')" data-filter="econometrics" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-i18n="proj.fEcon">계량경제</button>
+          <button type="button" onclick="filterProjects('geospatial')" data-filter="geospatial" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-i18n="proj.fGeo">공간분석</button>
+          <button type="button" onclick="filterProjects('sdgs')" data-filter="sdgs" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-i18n="proj.fSdgs">SDGs · AI</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL STACK & METHODOLOGY MATRIX ==================== -->
+  <section id="stack" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488]" data-i18n="stack.eyebrow">Technical Stack</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2" data-i18n="stack.title">기술 스택 및 분석 환경</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Category 1 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0F172A]"></span>
+          <h3 class="font-bold text-[#0F172A] text-base" data-i18n="stack.cat1">계량경제 · 데이터 사이언스</h3>
+        </div>
+        <p class="text-xs text-slate-500 mb-4" data-i18n="stack.cat1Sub">Econometrics &amp; Statistical Modeling</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Python</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">pandas</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">numpy</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">scipy</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">statsmodels</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">LightGBM</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">scikit-learn</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">SPSS (.sav)</span>
+        </div>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>
+          <h3 class="font-bold text-[#0F172A] text-base" data-i18n="stack.cat2">공간분석 · BI 자동화</h3>
+        </div>
+        <p class="text-xs text-slate-500 mb-4" data-i18n="stack.cat2Sub">Geospatial &amp; Executive Reporting</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">QGIS</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">GeoPandas</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">Shapely</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">Excel VBA</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">openpyxl</span>
+          <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-[#0D9488] text-xs font-semibold">Matplotlib / Seaborn</span>
+        </div>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
+          <h3 class="font-bold text-[#0F172A] text-base" data-i18n="stack.cat3">AI 에이전트 · 데이터 엔지니어링</h3>
+        </div>
+        <p class="text-xs text-slate-500 mb-4" data-i18n="stack.cat3Sub">AI Research Pipelines &amp; OpenAPI</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">LangChain</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">LangGraph</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">FAISS</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">FastAPI</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">Gradio</span>
+          <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-[#D97706] text-xs font-semibold">Public OpenAPIs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE, ADVISORY & PUBLICATIONS ==================== -->
+  <section id="experience" class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488]" data-i18n="exp.eyebrow">Experience &amp; Advisory</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2" data-i18n="exp.title">주요 연구 경력, 공공 자문 및 발간물</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Left Column: Leadership & Advisory -->
+        <div class="space-y-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200 pb-2" data-i18n="exp.col1">정책연구 및 공공위원회 자문</h3>
+          
+          <div class="relative pl-6 border-l-2 border-slate-200 space-y-6">
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-[#0F172A] ring-4 ring-white"></span>
+              <span class="text-xs font-semibold text-[#0D9488]" data-i18n="exp.e1Date">현재 · Policy Research Leadership</span>
+              <h4 class="font-bold text-[#0F172A] text-base mt-0.5" data-i18n="exp.e1Title">지역 거시경제·산업연관분석 및 정책연구 총괄</h4>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="exp.e1Desc">기초지자체 중장기 발전계획 수립, 국비 신규사업 기획 및 경제적 타당성(B/C) 분석, 지역 경기종합지수 및 소상공인 생태계 진단 연구 수행.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-[#0D9488] ring-4 ring-white"></span>
+              <span class="text-xs font-semibold text-slate-500" data-i18n="exp.e2Date">공공 자문 · Public Sector Advisory</span>
+              <h4 class="font-bold text-[#0F172A] text-base mt-0.5" data-i18n="exp.e2Title">금융혁신 빅데이터 자문 및 도시재생 위원회 활동</h4>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="exp.e2Desc">지역 금융·빅데이터 기반 정책 설계 자문, 도시재생 및 MICE 복합개발 사업의 상권·부동산 파급효과 심의 및 평가.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white"></span>
+              <span class="text-xs font-semibold text-slate-500" data-i18n="exp.e3Date">국제표준 · Sustainability &amp; SDGs</span>
+              <h4 class="font-bold text-[#0F172A] text-base mt-0.5" data-i18n="exp.e3Title">UN SDGs 기반 지자체 예산 매핑 및 지속가능성 진단</h4>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="exp.e3Desc">지자체 단위사업 예산을 UN SDGs 17대 목표·169개 세부목표와 연계 분석하여 글로벌 기준의 정책 로드맵 도출.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Publications & Policy Briefs -->
+        <div class="space-y-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200 pb-2" data-i18n="exp.col2">주요 정책 브리프 및 연구 보고서</h3>
+          
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-500/40 transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold">Policy Brief</span>
+                <span class="text-xs text-slate-500">Focus &amp; Issue Series</span>
+              </div>
+              <h4 class="font-bold text-[#0F172A] text-sm sm:text-base mt-2" data-i18n="exp.p1Title">기초지자체 산업연관표 세분화(FLQ-RAS)를 통한 재정사업 파급효과 분석</h4>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="exp.p1Desc">33개 산업 부문별 생산·부가가치·고용 및 지방세수 유발계수 산출 프레임워크</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-500/40 transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#0D9488] text-white text-[11px] font-semibold">Feasibility Study</span>
+                <span class="text-xs text-slate-500">National Project Proposal</span>
+              </div>
+              <h4 class="font-bold text-[#0F172A] text-sm sm:text-base mt-2" data-i18n="exp.p2Title">대규모 MICE 복합단지 조성에 따른 배후 상권 및 공간경제 파급효과 진단</h4>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="exp.p2Desc">QGIS 공간분석, 허프(Huff) 중력모형 및 헤도닉(Hedonic) 가격모형 결합 적용</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-500/40 transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#D97706] text-white text-[11px] font-semibold">Impact Evaluation</span>
+                <span class="text-xs text-slate-500">Econometric Report</span>
+              </div>
+              <h4 class="font-bold text-[#0F172A] text-sm sm:text-base mt-2" data-i18n="exp.p3Title">소상공인 특례보증 및 지역 재정지원 사업의 준실험적 인과효과(DID·PSM) 검증</h4>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="exp.p3Desc">대조군 매칭 및 패널 고정효과 모형을 통한 정책 순효과 및 사중손실 정량 평가</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & ADVISORY INQUIRY ==================== -->
+  <section id="contact" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- Left: Collaboration Areas & Direct Links -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488]" data-i18n="contact.eyebrow">Advisory &amp; Collaboration</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-2" data-i18n="contact.title">연구 협력 및 자문 문의</h2>
+          <p class="text-slate-600 mt-3 text-sm leading-relaxed" data-i18n="contact.desc">
+            지자체, 공공기관, 연구원 및 국제기구의 정책 연구·데이터 분석·컨설팅 프로젝트 협력을 환영합니다.
+          </p>
+        </div>
+
+        <!-- Collaboration Checklist -->
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="contact.a1">지자체 중장기 발전계획 및 정책 로드맵 수립</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="contact.a2">신규 국비사업 기획 및 경제적 타당성(B/C) 분석</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="contact.a3">지역 거시·산업연관(I-O) 및 공간·상권 정밀 진단</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-[#0D9488] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span data-i18n="contact.a4">국제기구(OECD, ADB, World Bank) 정책 평가 및 컨설팅</span>
+          </li>
+        </ul>
+
+        <!-- Email Copy Card + Social Links -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Direct Email</span>
+              <span id="email-text" class="text-sm font-bold text-[#0F172A]">contact@domain.com</span>
+            </div>
+            <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#0F172A] hover:text-white text-slate-700 text-xs font-semibold transition-all">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span data-i18n="contact.copy">복사</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#0F172A] hover:text-[#0F172A] transition-colors">GitHub</a>
+            <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#0D9488] hover:text-[#0D9488] transition-colors">LinkedIn</a>
+            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#0D9488] hover:text-[#0D9488] transition-colors">Google Scholar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Contact Form -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="contact.fName">성함 / 소속 기관</label>
+              <input id="input-name" type="text" required placeholder="홍길동 / OO연구원" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488]" />
+            </div>
+            <div>
+              <label for="input-email" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="contact.fEmail">이메일 주소</label>
+              <input id="input-email" type="email" required placeholder="name@organization.org" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-topic" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="contact.fTopic">문의 분야</label>
+            <select id="input-topic" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488]">
+              <option value="policy" data-i18n="contact.opt1">정책 연구 및 중장기 발전계획 자문</option>
+              <option value="feasibility" data-i18n="contact.opt2">국비사업 기획 및 경제적 타당성(B/C) 분석</option>
+              <option value="data" data-i18n="contact.opt3">지역 거시·I-O·공간분석 및 데이터 파이프라인</option>
+              <option value="global" data-i18n="contact.opt4">국제기구 컨설팅 및 강연·세미나</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="input-message" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="contact.fMsg">문의 내용</label>
+            <textarea id="input-message" rows="4" required placeholder="프로젝트 개요나 자문 요청 사항을 간략히 적어주세요." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#0F172A] hover:bg-[#0D9488] text-white text-sm font-semibold shadow-sm transition-all" data-i18n="contact.submit">
+            문의 메시지 보내기
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0F172A] text-slate-400 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-bold text-white">이강진 (Kangjin Lee)</span> · Policy Economist &amp; Regional Data Scientist
+      </div>
+      <div>
+        &copy; 2026 Kangjin Lee. Built for GitHub Pages.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT EXECUTIVE SUMMARY MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+    <div class="relative bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <!-- Modal Header -->
+      <div class="bg-[#0F172A] text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="inline-block px-2.5 py-0.5 rounded bg-teal-600/20 border border-teal-400/30 text-teal-300 text-[11px] font-semibold uppercase tracking-wider mb-2">Category</span>
+          <h3 id="modal-title" class="font-serif text-lg sm:text-xl font-bold leading-snug">Project Title</h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1" data-i18n="modal.obj">연구 목적 (Objective)</h4>
+          <p id="modal-objective" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1" data-i18n="modal.method">핵심 방법론 (Methodology)</h4>
+          <p id="modal-methodology" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-teal-50/70 border border-teal-200/80 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#0D9488] mb-2" data-i18n="modal.findings">주요 정량적 발견 (Illustrative Findings)</h4>
+          <ul id="modal-findings" class="space-y-1.5 text-sm text-slate-700 list-disc list-inside"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="modal.stack">적용 기술 스택 (Tech Stack)</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Data Privacy & Synthetic Data Note -->
+        <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+          <strong class="font-bold text-[#D97706]" data-i18n="modal.privacyTitle">Data Privacy &amp; Synthetic Data Note:</strong>
+          <span data-i18n="modal.privacyDesc"> 공개된 리포지토리의 데이터는 실제 기관 연구과제의 보안 및 개인정보 보호를 위해 원본의 스키마와 통계적 특성만을 모사한 합성 데이터(Synthetic Data)로 구성되어 있습니다.</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#1E293B] transition-colors">
+            <span data-i18n="modal.btnGithub">GitHub 리포지토리 보기</span>
+          </a>
+          <a id="modal-pdf" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:border-[#0D9488] hover:text-[#0D9488] transition-colors">
+            <span data-i18n="modal.btnPdf">정책 브리프 (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0F172A] text-white text-sm font-medium shadow-xl border border-slate-700">
+    <svg class="w-4 h-4 text-[#0D9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-message">완료되었습니다.</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. State Management
+    let currentLang = 'kr';
+    let currentFilter = 'all';
+    let currentChartMode = 'index';
+    let heroChartInstance = null;
+
+    // 2. Bilingual Dictionary (KR / EN)
+    const i18n = {
+      kr: {
+        'nav.name': '이강진',
+        'nav.competencies': '핵심 역량',
+        'nav.projects': '대표 프로젝트',
+        'nav.stack': '기술 스택',
+        'nav.experience': '경력 및 자문',
+        'nav.contact': '자문 및 문의',
+        'hero.badge': 'Policy Economist & Regional Data Scientist',
+        'hero.name': '이강진',
+        'hero.nameSub': 'Kangjin Lee',
+        'hero.subtitle': 'Evidence-Based Policy Research | Regional Macroeconomic & I-O Modeling | Geospatial & Python Analytics',
+        'hero.bio': '지자체·공공기관·국제기구(OECD, ADB, World Bank 등)를 대상으로 데이터 기반 정책 설계, 사업 경제적 타당성 분석, 지역 거시·산업연관모형(I-O) 구축 및 AI 기반 데이터 파이프라인을 수행합니다. 경제학 이론과 계량·공간 분석을 결합해 실행 가능한 정책 대안을 도출합니다.',
+        'hero.ctaProjects': '대표 프로젝트',
+        'hero.ctaContact': '자문 및 문의',
+        'chart.titleIndex': '지역 경기종합지수 (동행 vs. 선행)',
+        'chart.subIndex': '계절조정 순환변동치 추이 (기준선 = 100)',
+        'chart.titleDid': '소상공인 특례보증 정책효과 (DID 추이)',
+        'chart.subDid': '수혜집단 vs. 대조군 매출 지수 변화 (처치 시점: 2024 Q1)',
+        'chart.badge': 'Synthetic Data Sample',
+        'chart.tabIndex': '경기종합지수',
+        'chart.tabDid': '정책효과 DID 추이',
+        'chart.kpi1Label': '산업연관 부문',
+        'chart.kpi2Label': '추정 순효과 (DID)',
+        'chart.kpi3Label': '분석 파이프라인',
+        'comp.eyebrow': 'Core Competencies',
+        'comp.title': '핵심 연구 및 분석 역량',
+        'comp.desc': '거시경제 모형부터 공간계량, AI 자동화까지 공공 정책의 전 주기를 정량적으로 지원합니다.',
+        'comp.c1Title': '지역거시 · 산업연관분석',
+        'comp.c1Desc': 'FLQ·RAS 수렴 기법을 활용한 기초지자체 단위 산업연관표(I-O) 세분화, 주요 정책·공약의 생산·부가가치·고용·지방세수 파급효과 추정, 지역 경기종합지수(동행·선행) 및 조기경보지표를 개발합니다.',
+        'comp.c2Title': '정책평가 · 계량경제',
+        'comp.c2Desc': '이중차분법(DID), 성향점수매칭(PSM), 회귀불연속설계(RDD) 등 준실험적 인과추론으로 정책 순효과를 검증하며, 국비·지자체 사업의 경제적 타당성(B/C, NPV, IRR) 및 가구 소득분위별 후생 시뮬레이션을 수행합니다.',
+        'comp.c3Title': '공간분석 · 상권진단',
+        'comp.c3Desc': 'QGIS 및 GeoPandas 기반 공간계량·입지 분석, 허프(Huff) 중력모형 및 헤도닉(Hedonic) 가격모형, 입지계수(LQ) 분석을 통해 대규모 도시개발 파급효과와 소상공인·골목상권 생태계를 정밀 진단합니다.',
+        'comp.c4Title': '데이터 파이프라인 · AI',
+        'comp.c4Desc': '공공데이터포털·통계청 MDIS OpenAPI 자동 수집(ETL), SPSS(.sav) 대용량 마이크로데이터 처리, LangChain·LangGraph·FastAPI 기반 LLM 정책 리서치 및 보고서 자동화 파이프라인을 구축합니다.',
+        'proj.eyebrow': 'Featured Projects',
+        'proj.title': '대표 연구 및 분석 프로젝트',
+        'proj.desc': '각 카드를 클릭하면 연구 목적, 방법론, 정량적 분석 결과 및 합성 데이터 안내를 포함한 요약 보고서(Executive Summary)를 확인할 수 있습니다.',
+        'proj.fAll': '전체',
+        'proj.fMacro': '거시 · I-O',
+        'proj.fEcon': '계량경제',
+        'proj.fGeo': '공간분석',
+        'proj.fSdgs': 'SDGs · AI',
+        'stack.eyebrow': 'Technical Stack',
+        'stack.title': '기술 스택 및 분석 환경',
+        'stack.cat1': '계량경제 · 데이터 사이언스',
+        'stack.cat1Sub': 'Econometrics & Statistical Modeling',
+        'stack.cat2': '공간분석 · BI 자동화',
+        'stack.cat2Sub': 'Geospatial & Executive Reporting',
+        'stack.cat3': 'AI 에이전트 · 데이터 엔지니어링',
+        'stack.cat3Sub': 'AI Research Pipelines & OpenAPI',
+        'exp.eyebrow': 'Experience & Advisory',
+        'exp.title': '주요 연구 경력, 공공 자문 및 발간물',
+        'exp.col1': '정책연구 및 공공위원회 자문',
+        'exp.col2': '주요 정책 브리프 및 연구 보고서',
+        'exp.e1Date': '현재 · Policy Research Leadership',
+        'exp.e1Title': '지역 거시경제·산업연관분석 및 정책연구 총괄',
+        'exp.e1Desc': '기초지자체 중장기 발전계획 수립, 국비 신규사업 기획 및 경제적 타당성(B/C) 분석, 지역 경기종합지수 및 소상공인 생태계 진단 연구 수행.',
+        'exp.e2Date': '공공 자문 · Public Sector Advisory',
+        'exp.e2Title': '금융혁신 빅데이터 자문 및 도시재생 위원회 활동',
+        'exp.e2Desc': '지역 금융·빅데이터 기반 정책 설계 자문, 도시재생 및 MICE 복합개발 사업의 상권·부동산 파급효과 심의 및 평가.',
+        'exp.e3Date': '국제표준 · Sustainability & SDGs',
+        'exp.e3Title': 'UN SDGs 기반 지자체 예산 매핑 및 지속가능성 진단',
+        'exp.e3Desc': '지자체 단위사업 예산을 UN SDGs 17대 목표·169개 세부목표와 연계 분석하여 글로벌 기준의 정책 로드맵 도출.',
+        'exp.p1Title': '기초지자체 산업연관표 세분화(FLQ-RAS)를 통한 재정사업 파급효과 분석',
+        'exp.p1Desc': '33개 산업 부문별 생산·부가가치·고용 및 지방세수 유발계수 산출 프레임워크',
+        'exp.p2Title': '대규모 MICE 복합단지 조성에 따른 배후 상권 및 공간경제 파급효과 진단',
+        'exp.p2Desc': 'QGIS 공간분석, 허프(Huff) 중력모형 및 헤도닉(Hedonic) 가격모형 결합 적용',
+        'exp.p3Title': '소상공인 특례보증 및 지역 재정지원 사업의 준실험적 인과효과(DID·PSM) 검증',
+        'exp.p3Desc': '대조군 매칭 및 패널 고정효과 모형을 통한 정책 순효과 및 사중손실 정량 평가',
+        'contact.eyebrow': 'Advisory & Collaboration',
+        'contact.title': '연구 협력 및 자문 문의',
+        'contact.desc': '지자체, 공공기관, 연구원 및 국제기구의 정책 연구·데이터 분석·컨설팅 프로젝트 협력을 환영합니다.',
+        'contact.a1': '지자체 중장기 발전계획 및 정책 로드맵 수립',
+        'contact.a2': '신규 국비사업 기획 및 경제적 타당성(B/C) 분석',
+        'contact.a3': '지역 거시·산업연관(I-O) 및 공간·상권 정밀 진단',
+        'contact.a4': '국제기구(OECD, ADB, World Bank) 정책 평가 및 컨설팅',
+        'contact.copy': '복사',
+        'contact.fName': '성함 / 소속 기관',
+        'contact.fEmail': '이메일 주소',
+        'contact.fTopic': '문의 분야',
+        'contact.opt1': '정책 연구 및 중장기 발전계획 자문',
+        'contact.opt2': '국비사업 기획 및 경제적 타당성(B/C) 분석',
+        'contact.opt3': '지역 거시·I-O·공간분석 및 데이터 파이프라인',
+        'contact.opt4': '국제기구 컨설팅 및 강연·세미나',
+        'contact.fMsg': '문의 내용',
+        'contact.submit': '문의 메시지 보내기',
+        'modal.obj': '연구 목적 (Objective)',
+        'modal.method': '핵심 방법론 (Methodology)',
+        'modal.findings': '주요 정량적 발견 (Illustrative Findings)',
+        'modal.stack': '적용 기술 스택 (Tech Stack)',
+        'modal.privacyTitle': 'Data Privacy & Synthetic Data Note:',
+        'modal.privacyDesc': ' 공개된 리포지토리의 데이터는 실제 기관 연구과제의 보안 및 개인정보 보호를 위해 원본의 스키마와 통계적 특성만을 모사한 합성 데이터(Synthetic Data)로 구성되어 있습니다.',
+        'modal.btnGithub': 'GitHub 리포지토리 보기',
+        'modal.btnPdf': '정책 브리프 (PDF)'
+      },
+      en: {
+        'nav.name': 'Kangjin Lee',
+        'nav.competencies': 'Competencies',
+        'nav.projects': 'Projects',
+        'nav.stack': 'Tech Stack',
+        'nav.experience': 'Advisory',
+        'nav.contact': 'Contact',
+        'hero.badge': 'Policy Economist & Regional Data Scientist',
+        'hero.name': 'Kangjin Lee',
+        'hero.nameSub': '이강진',
+        'hero.subtitle': 'Evidence-Based Policy Research | Regional Macroeconomic & I-O Modeling | Geospatial & Python Analytics',
+        'hero.bio': 'Policy economist and regional data scientist advising local governments, public agencies, and international organizations (OECD, ADB, World Bank). Combining econometric rigor, regional Input-Output modeling, GIS spatial analytics, and AI-enabled Python pipelines to deliver actionable policy solutions.',
+        'hero.ctaProjects': 'View Projects',
+        'hero.ctaContact': 'Advisory & Contact',
+        'chart.titleIndex': 'Regional Composite Economic Index',
+        'chart.subIndex': 'Seasonally Adjusted Cyclical Component (Base = 100)',
+        'chart.titleDid': 'Policy Impact Evaluation (DID Trend)',
+        'chart.subDid': 'Treated vs. Control Revenue Index (Intervention: 2024 Q1)',
+        'chart.badge': 'Synthetic Data Sample',
+        'chart.tabIndex': 'Composite Index',
+        'chart.tabDid': 'DID Policy Trend',
+        'chart.kpi1Label': 'Local I-O Model',
+        'chart.kpi2Label': 'Net Policy Effect',
+        'chart.kpi3Label': 'Analytics Stack',
+        'comp.eyebrow': 'Core Competencies',
+        'comp.title': 'Research & Analytical Capabilities',
+        'comp.desc': 'End-to-end quantitative policy support spanning macroeconomic modeling, spatial econometrics, and AI automation.',
+        'comp.c1Title': 'Regional Macro & I-O Modeling',
+        'comp.c1Desc': 'Disaggregating regional Input-Output tables to municipal 33-sector levels via FLQ & iterative RAS balancing; estimating production, value-added, employment, and local fiscal impacts; building composite economic indices.',
+        'comp.c2Title': 'Policy Evaluation & Econometrics',
+        'comp.c2Desc': 'Quasi-experimental causal inference (DID, PSM, RDD) to verify net policy impacts; economic feasibility analysis (B/C, NPV, IRR) for public investments; income-quintile household wellbeing simulations.',
+        'comp.c3Title': 'Geospatial & Commercial Analysis',
+        'comp.c3Desc': 'QGIS & GeoPandas spatial econometrics, Huff gravity models, Hedonic pricing models, and Location Quotient (LQ) diagnostics for urban redevelopment and small business ecosystems.',
+        'comp.c4Title': 'Data Pipelines & AI Automation',
+        'comp.c4Desc': 'Automated Public OpenAPI ETL (data.go.kr, MDIS), large-scale SPSS (.sav) microdata processing, and LLM/AI Agent research automation using LangChain, LangGraph, and FastAPI.',
+        'proj.eyebrow': 'Featured Projects',
+        'proj.title': 'Selected Research & Analytics Portfolio',
+        'proj.desc': 'Select any project card to open an Executive Summary detailing objectives, methodology, illustrative quantitative findings, and synthetic data notes.',
+        'proj.fAll': 'All',
+        'proj.fMacro': 'Macro & I-O',
+        'proj.fEcon': 'Econometrics',
+        'proj.fGeo': 'Geospatial',
+        'proj.fSdgs': 'SDGs & AI',
+        'stack.eyebrow': 'Technical Stack',
+        'stack.title': 'Technical Stack & Methodology Matrix',
+        'stack.cat1': 'Econometrics & Data Science',
+        'stack.cat1Sub': 'Statistical Modeling & Machine Learning',
+        'stack.cat2': 'Geospatial & BI Automation',
+        'stack.cat2Sub': 'Spatial Analytics & Executive Reporting',
+        'stack.cat3': 'AI & Data Engineering',
+        'stack.cat3Sub': 'LLM Agents & Public OpenAPI ETL',
+        'exp.eyebrow': 'Experience & Advisory',
+        'exp.title': 'Experience, Public Advisory & Publications',
+        'exp.col1': 'Research Leadership & Public Advisory',
+        'exp.col2': 'Selected Policy Briefs & Reports',
+        'exp.e1Date': 'Present · Policy Research Leadership',
+        'exp.e1Title': 'Lead Policy Economist — Regional Macro & I-O Research',
+        'exp.e1Desc': 'Leading municipal mid/long-term development plans, national grant feasibility studies (B/C), regional composite economic indices, and SME ecosystem diagnostics.',
+        'exp.e2Date': 'Public Sector Advisory',
+        'exp.e2Title': 'Financial Innovation Big Data & Urban Regeneration Committees',
+        'exp.e2Desc': 'Advising on regional financial big-data policy frameworks and evaluating commercial/real-estate impacts of urban regeneration and MICE complexes.',
+        'exp.e3Date': 'Global Standards · UN SDGs',
+        'exp.e3Title': 'UN SDGs Municipal Budget Mapping & Sustainability',
+        'exp.e3Desc': 'Aligning municipal unit-project budgets with 17 UN SDGs and 169 targets to establish internationally comparable sustainability roadmaps.',
+        'exp.p1Title': 'Municipal I-O Table Disaggregation (FLQ-RAS) & Fiscal Impact Estimation',
+        'exp.p1Desc': '33-sector production, value-added, employment, and local tax multiplier framework.',
+        'exp.p2Title': 'Spatial & Commercial District Impact of Large-Scale MICE Urban Redevelopment',
+        'exp.p2Desc': 'Integrated QGIS spatial analysis, Huff gravity model, and Hedonic pricing model.',
+        'exp.p3Title': 'Quasi-Experimental Evaluation (DID & PSM) of SME Special Guarantee Programs',
+        'exp.p3Desc': 'Panel fixed-effects and propensity score matching to isolate net policy impact.',
+        'contact.eyebrow': 'Advisory & Collaboration',
+        'contact.title': 'Advisory & Research Inquiries',
+        'contact.desc': 'Available for policy research collaborations, feasibility studies, and data-driven consulting with local governments, public agencies, and international organizations.',
+        'contact.a1': 'Local Government Mid/Long-term Development Plans',
+        'contact.a2': 'National Project Proposals & Economic Feasibility (B/C) Studies',
+        'contact.a3': 'Regional Economic Diagnostics, I-O & Spatial Analytics',
+        'contact.a4': 'International Organization (OECD, ADB, World Bank) Consulting',
+        'contact.copy': 'Copy',
+        'contact.fName': 'Name / Organization',
+        'contact.fEmail': 'Email Address',
+        'contact.fTopic': 'Inquiry Topic',
+        'contact.opt1': 'Policy Research & Mid/Long-term Plan Advisory',
+        'contact.opt2': 'National Project Feasibility (B/C) Study',
+        'contact.opt3': 'Regional Macro, I-O, GIS & Data Pipeline',
+        'contact.opt4': 'International Organization Consulting & Speaking',
+        'contact.fMsg': 'Message',
+        'contact.submit': 'Send Inquiry',
+        'modal.obj': 'Objective',
+        'modal.method': 'Methodology',
+        'modal.findings': 'Key Quantitative Findings (Illustrative)',
+        'modal.stack': 'Tech Stack',
+        'modal.privacyTitle': 'Data Privacy & Synthetic Data Note:',
+        'modal.privacyDesc': ' Datasets included in public repositories are Synthetic Data replicating the schema and statistical properties of original institutional studies to ensure full data privacy and reproducibility.',
+        'modal.btnGithub': 'View GitHub Repo',
+        'modal.btnPdf': 'Policy Brief (PDF)'
+      }
+    };
+
+    // 3. Projects Data (Bilingual)
+    const projectsData = [
+      {
+        id: 1,
+        category: 'macro',
+        catLabel: { kr: '거시 · I-O', en: 'Macro & I-O' },
+        title: {
+          kr: '지역 산업연관표 세분화 및 지방세수 파급효과 모형',
+          en: 'Regional I-O Table Disaggregation & Fiscal Impact Model'
+        },
+        summary: {
+          kr: '광역 산업연관표를 기초지자체(33개 부문) 수준으로 세분화하고 정책·공약별 경제적·재정적 파급효과를 정량 추정.',
+          en: 'Disaggregating provincial I-O tables into 33 municipal sectors via FLQ & RAS balancing to simulate economic and local tax impacts.'
+        },
+        objective: {
+          kr: '광역 단위로만 공표되는 한국은행 산업연관표를 기초지자체 수준(33개 산업 부문)으로 정밀 세분화하여, 지자체 주요 재정사업 및 공약의 생산·부가가치·고용·지방세수 유발효과를 객관적으로 산출하는 자동화 모형 구축.',
+          en: 'Construct an automated municipal 33-sector Input-Output model from regional Bank of Korea tables to quantify production, value-added, employment, and local tax multipliers for public investments.'
+        },
+        methodology: {
+          kr: 'Flegg’s Location Quotient (FLQ) 기반 지역 투입계수 조정, 반복적 RAS 수렴 알고리즘(Iterative RAS Balancing), 레온티에프 역행렬(Leontief Inverse Matrix) 도출 및 지방세 탄력성 연계.',
+          en: 'Flegg’s Location Quotient (FLQ) regionalization, Iterative RAS matrix balancing, Leontief Inverse Matrix computation, and local tax elasticity linkage.'
+        },
+        findings: {
+          kr: [
+            '기초지자체 33개 부문별 생산유발계수(평균 1.42) 및 부가가치유발계수(평균 0.68) 도출',
+            '100억 원 규모 지역 SOC 투자 시 약 3.8억 원의 직접·간접 지방세수 환류 효과 추정 (합성 데이터 기준)'
+          ],
+          en: [
+            'Derived 33-sector municipal production multipliers (avg. 1.42) and value-added multipliers (avg. 0.68)',
+            'Estimated ~3.8% direct & indirect local tax revenue feedback loop per public infrastructure investment (synthetic benchmark)'
+          ]
+        },
+        stack: ['Python', 'pandas', 'numpy', 'scipy', 'openpyxl'],
+        github: 'https://github.com/username/regional-io-model',
+        pdf: '#'
+      },
+      {
+        id: 2,
+        category: 'macro',
+        catLabel: { kr: '거시 · I-O', en: 'Macro & I-O' },
+        title: {
+          kr: '지역 경기종합지수 및 소상공인 조기경보 시스템',
+          en: 'Regional Composite Economic Index & Early Warning System'
+        },
+        summary: {
+          kr: '지역 실물경제 흐름을 모니터링하는 동행·선행 경기종합지수 및 소상공인 생태계 조기경보 프레임워크.',
+          en: 'Coincident and leading composite economic indices paired with an early warning framework for local SME establishment dynamics.'
+        },
+        objective: {
+          kr: '국가 거시지표와 괴리가 발생하는 지역 실물경제의 국면 전환을 조기에 포착하고, 업종별 소상공인 폐업 위험을 선제적으로 감지하는 지역 경기종합지수 및 조기경보 체계 개발.',
+          en: 'Detect regional business cycle turning points early and monitor sector-specific SME closure risks through localized composite indices.'
+        },
+        methodology: {
+          kr: 'X-13ARIMA-SEATS 계절조정 및 추세분해, 동행·선행 순환변동치 산출, 업종별 입지계수(LQ) 및 사업체 개·폐업 동태 추적 파이프라인.',
+          en: 'Seasonal adjustment and trend decomposition, coincident/leading cyclical component extraction, and sector-level Location Quotient (LQ) & establishment dynamics tracking.'
+        },
+        findings: {
+          kr: [
+            '선행종합지수 순환변동치가 지역 실물경기 전환점을 평균 2~3분기 선행함을 확인',
+            '생활밀접 업종 내 과밀도(LQ > 1.5) 및 매출 변동성 기반 4단계 조기경보 신호 구현'
+          ],
+          en: [
+            'Leading composite index demonstrated a 2–3 quarter lead time ahead of regional economic turning points',
+            'Implemented a 4-tier early warning signal combining sector concentration (LQ > 1.5) and revenue volatility'
+          ]
+        },
+        stack: ['Python', 'statsmodels', 'matplotlib', 'Public OpenAPI'],
+        github: 'https://github.com/username/regional-composite-index',
+        pdf: '#'
+      },
+      {
+        id: 3,
+        category: 'econometrics',
+        catLabel: { kr: '계량경제', en: 'Econometrics' },
+        title: {
+          kr: '지자체 정책효과 검증을 위한 준실험적 인과추론 파이프라인',
+          en: 'Causal Inference Framework for Local Policy Evaluation'
+        },
+        summary: {
+          kr: '소상공인 특례보증 및 지역 재정지원 사업의 순효과(Net Impact)를 검증하는 DID·PSM·RDD 계량 파이프라인.',
+          en: 'Quasi-experimental DID, PSM, and RDD pipeline isolating the net impact of SME special guarantee and local fiscal support programs.'
+        },
+        objective: {
+          kr: '정책 수혜 사업체와 비수혜 사업체 간 선택편의(Selection Bias)를 통제하여, 지자체 특례보증 및 재정지원 사업의 실질적 매출·고용 증대 순효과(ATT)를 엄밀하게 검증.',
+          en: 'Control for selection bias between treated and untreated firms to rigorously estimate the Average Treatment Effect on the Treated (ATT) of municipal SME support.'
+        },
+        methodology: {
+          kr: '성향점수매칭(PSM)을 통한 대조군 구성, 평행추세 검정(Parallel Trends Test), 패널 고정효과 이중차분법(DID) 및 회귀불연속설계(RDD) 강건성 검증.',
+          en: 'Propensity Score Matching (PSM) control group construction, parallel trends testing, panel fixed-effects Difference-in-Differences (DID), and RDD robustness checks.'
+        },
+        findings: {
+          kr: [
+            '정책 수혜 소상공인의 연평균 매출이 매칭 대조군 대비 +11.4%p 유의미하게 증가 (p < 0.01)',
+            '업력 3년 미만 초기 창업기업에서 정책 한계효과가 가장 크게 나타남을 규명'
+          ],
+          en: [
+            'Treated SMEs achieved a statistically significant +11.4%p revenue gain over matched controls (p < 0.01)',
+            'Identified highest marginal policy impact among early-stage firms (< 3 years in operation)'
+          ]
+        },
+        stack: ['Python', 'statsmodels', 'scikit-learn', 'LightGBM'],
+        github: 'https://github.com/username/policy-causal-inference',
+        pdf: '#'
+      },
+      {
+        id: 4,
+        category: 'geospatial',
+        catLabel: { kr: '공간분석', en: 'Geospatial' },
+        title: {
+          kr: 'MICE 복합개발에 따른 배후 상권 및 부동산 공간 파급효과 분석',
+          en: 'Spatial & Commercial Impact Analysis (MICE Redevelopment)'
+        },
+        summary: {
+          kr: '대규모 도시개발 및 MICE 단지 조성에 따른 배후 상권 흡인력 변화와 부동산 가치 파급효과 공간계량 분석.',
+          en: 'Spatial econometric analysis of commercial catchment shifts and real estate value spillovers from MICE urban redevelopment.'
+        },
+        objective: {
+          kr: '대규모 MICE 복합단지 조성이 인근 골목상권 유동인구와 상업용 부동산 가치에 미치는 공간적 파급범위를 정량화하여 상생 대책 및 도시계획 수립 지원.',
+          en: 'Quantify the spatial spillover radius of MICE redevelopment on surrounding commercial districts and property values to guide urban planning.'
+        },
+        methodology: {
+          kr: 'QGIS 버퍼 및 공간결합(Spatial Join), 허프(Huff) 중력모형 기반 상권 흡인력 시뮬레이션, 헤도닉(Hedonic) 가격모형을 통한 거리별 지가 탄력성 추정.',
+          en: 'QGIS buffer & spatial join, Huff gravity model catchment simulation, and Hedonic pricing model estimating distance-decay property elasticities.'
+        },
+        findings: {
+          kr: [
+            '개발 거점 반경 1.5km 이내 배후 상권의 유동인구 흡인력 지수 18% 상승 예측',
+            '접근성 개선에 따른 상업시설 임대료 상승 압력 구간을 격자(Grid) 단위로 시각화'
+          ],
+          en: [
+            'Projected an 18% increase in pedestrian catchment attraction within a 1.5km radius of the MICE hub',
+            'Mapped localized rent-pressure zones at grid-level resolution to inform anti-gentrification measures'
+          ]
+        },
+        stack: ['QGIS', 'Python', 'GeoPandas', 'OpenAPI'],
+        github: 'https://github.com/username/spatial-mice-impact',
+        pdf: '#'
+      },
+      {
+        id: 5,
+        category: 'sdgs',
+        catLabel: { kr: 'SDGs · AI', en: 'SDGs & AI' },
+        title: {
+          kr: 'UN SDGs 지자체 예산 매핑 및 지속가능성 진단 프레임워크',
+          en: 'UN SDGs Municipal Budget Mapping & Sustainability Framework'
+        },
+        summary: {
+          kr: '지자체 단위사업 예산을 UN SDGs 17대 목표·169개 세부목표와 자동 매핑하고 SWOT 및 전략 로드맵을 도출.',
+          en: 'Automated mapping of municipal unit-project budgets to 17 UN SDGs & 169 targets with SWOT diagnostics and strategic roadmaps.'
+        },
+        objective: {
+          kr: '수천 개에 달하는 지자체 세출예산 단위사업을 국제표준(UN SDGs 17대 목표·169개 세부목표)과 체계적으로 연계하여 재정 투입의 균형성과 지속가능성을 진단.',
+          en: 'Systematically align thousands of municipal budget line items with 17 UN SDGs and 169 targets to evaluate fiscal balance and sustainability.'
+        },
+        methodology: {
+          kr: 'LLM(LangChain) 및 벡터 검색(FAISS) 기반 예산서 텍스트 자동 분류 파이프라인, 전문가 교차검증, 목표별 예산 집중도 및 SWOT 전략 매트릭스 도출.',
+          en: 'LLM (LangChain) and FAISS vector-similarity classification pipeline for budget texts, expert validation, and SDG fiscal concentration & SWOT diagnostics.'
+        },
+        findings: {
+          kr: [
+            '수작업 대비 예산-SDGs 분류 소요 시간 80% 이상 단축 및 분류 일관성 확보',
+            '사회안전망(SDG 1·3) 대비 기후대응(SDG 13) 및 혁신인프라(SDG 9) 예산 격차 시각화'
+          ],
+          en: [
+            'Reduced budget-to-SDG classification time by over 80% while improving cross-year consistency',
+            'Highlighted fiscal allocation gaps between social safety nets (SDG 1/3) and climate action (SDG 13)'
+          ]
+        },
+        stack: ['Python', 'LangChain', 'FAISS', 'FastAPI', 'Excel VBA'],
+        github: 'https://github.com/username/un-sdgs-budget-mapping',
+        pdf: '#'
+      }
+    ];
+
+    // 4. Render Projects Grid
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = currentFilter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article onclick="openProjectModal(${p.id})" class="group cursor-pointer bg-[#F8FAFC] hover:bg-white rounded-xl border border-slate-200/90 hover:border-[#0D9488] p-6 flex flex-col justify-between shadow-sm hover:shadow-lg transition-all duration-200">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[#0D9488] text-[11px] font-bold tracking-wide">
+                ${p.catLabel[currentLang]}
+              </span>
+              <span class="text-xs text-slate-400 group-hover:text-[#0D9488] transition-colors font-semibold">
+                ${currentLang === 'kr' ? '요약 보기 →' : 'Summary →'}
+              </span>
+            </div>
+            <h3 class="font-bold text-[#0F172A] text-base sm:text-lg leading-snug group-hover:text-[#0D9488] transition-colors">
+              ${p.title[currentLang]}
+            </h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              ${p.summary[currentLang]}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-200/70">
+            ${p.stack.map(s => `<span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 text-[11px] font-medium">${s}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 5. Filter Projects
+    function filterProjects(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-slate-100', 'text-slate-600');
+          btn.classList.add('bg-[#0F172A]', 'text-white');
+        } else {
+          btn.classList.remove('bg-[#0F172A]', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-600');
+        }
+      });
+      renderProjects();
+    }
+
+    // 6. Project Detail Modal
+    function openProjectModal(id) {
+      const p = projectsData.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('modal-category').textContent = p.catLabel[currentLang];
+      document.getElementById('modal-title').textContent = p.title[currentLang];
+      document.getElementById('modal-objective').textContent = p.objective[currentLang];
+      document.getElementById('modal-methodology').textContent = p.methodology[currentLang];
+      document.getElementById('modal-findings').innerHTML = p.findings[currentLang]
+        .map(f => `<li>${f}</li>`).join('');
+      document.getElementById('modal-stack').innerHTML = p.stack
+        .map(s => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${s}</span>`).join('');
+      document.getElementById('modal-github').href = p.github;
+      document.getElementById('modal-pdf').href = p.pdf;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'project-modal') closeModal();
+    }
+
+    // 7. Hero Chart.js Initialization & Mode Switching
+    function renderHeroChart() {
+      const ctx = document.getElementById('heroChart').getContext('2d');
+      if (heroChartInstance) {
+        heroChartInstance.destroy();
+      }
+
+      const isIndex = currentChartMode === 'index';
+      const labels = ['2023 Q1', '2023 Q2', '2023 Q3', '2023 Q4', '2024 Q1', '2024 Q2', '2024 Q3', '2024 Q4', '2025 Q1'];
+
+      const datasets = isIndex
+        ? [
+            {
+              label: currentLang === 'kr' ? '동행종합지수 (Coincident)' : 'Coincident Index',
+              data: [99.2, 99.6, 100.1, 99.8, 100.4, 101.1, 101.5, 101.9, 102.3],
+              borderColor: '#0F172A',
+              backgroundColor: 'rgba(15, 23, 42, 0.08)',
+              borderWidth: 2.5,
+              tension: 0.35,
+              fill: true,
+              pointRadius: 3
+            },
+            {
+              label: currentLang === 'kr' ? '선행종합지수 (Leading)' : 'Leading Index',
+              data: [99.8, 100.3, 100.0, 100.7, 101.4, 101.8, 102.4, 102.7, 103.1],
+              borderColor: '#0D9488',
+              borderDash: [5, 4],
+              borderWidth: 2.5,
+              tension: 0.35,
+              fill: false,
+              pointRadius: 3
+            }
+          ]
+        : [
+            {
+              label: currentLang === 'kr' ? '정책 수혜집단 (Treated)' : 'Treated Group',
+              data: [100.0, 101.2, 102.1, 102.8, 106.5, 110.2, 113.4, 115.8, 117.6],
+              borderColor: '#0D9488',
+              backgroundColor: 'rgba(13, 148, 136, 0.1)',
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: true,
+              pointRadius: 3.5
+            },
+            {
+              label: currentLang === 'kr' ? '매칭 대조군 (Control)' : 'Matched Control',
+              data: [100.0, 101.0, 101.9, 102.5, 103.1, 103.8, 104.5, 105.1, 106.2],
+              borderColor: '#94A3B8',
+              borderDash: [4, 4],
+              borderWidth: 2,
+              tension: 0.3,
+              fill: false,
+              pointRadius: 3
+            }
+          ];
+
+      heroChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter, Noto Sans KR', size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              titleFont: { family: 'Inter, Noto Sans KR', size: 12 },
+              bodyFont: { family: 'Inter, Noto Sans KR', size: 11 },
+              padding: 10,
+              cornerRadius: 8
+            }
+          },
+          scales: {
+            y: {
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 11 }, color: '#64748B' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 10 }, color: '#64748B' }
+            }
+          }
+        }
+      });
+
+      // Update chart card title/subtitle
+      const titleEl = document.getElementById('chart-title');
+      const subEl = document.getElementById('chart-subtitle');
+      titleEl.textContent = isIndex ? i18n[currentLang]['chart.titleIndex'] : i18n[currentLang]['chart.titleDid'];
+      subEl.textContent = isIndex ? i18n[currentLang]['chart.subIndex'] : i18n[currentLang]['chart.subDid'];
+    }
+
+    function switchChart(mode) {
+      currentChartMode = mode;
+      const btnIndex = document.getElementById('tab-chart-index');
+      const btnDid = document.getElementById('tab-chart-did');
+
+      if (mode === 'index') {
+        btnIndex.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white transition-all';
+        btnDid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
+      } else {
+        btnDid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white transition-all';
+        btnIndex.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
+      }
+      renderHeroChart();
+    }
+
+    // 8. Bilingual Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
+
+      // Update toggle buttons
+      const btnKr = document.getElementById('btn-lang-kr');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (lang === 'kr') {
+        btnKr.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-[#0F172A] text-white shadow-sm';
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-[#0F172A]';
+      } else {
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all bg-[#0F172A] text-white shadow-sm';
+        btnKr.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-all text-slate-600 hover:text-[#0F172A]';
+      }
+
+      // Translate all static elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      // Re-render dynamic components
+      renderProjects();
+      renderHeroChart();
+    }
+
+    // 9. Utilities: Mobile Menu, Clipboard Copy, Contact Form, Toast
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('email-text').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(currentLang === 'kr' ? '이메일 주소가 클립보드에 복사되었습니다.' : 'Email address copied to clipboard.');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(currentLang === 'kr' ? '문의가 접수되었습니다. 빠르게 회신드리겠습니다.' : 'Thank you! Your inquiry has been received.');
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      renderHeroChart();
+    });
+  </script>
+</body>
 </html>
