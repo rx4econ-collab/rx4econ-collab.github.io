@@ -834,39 +834,40 @@
       },
       {
         id: 2,
+        {
+        id: 2,
         category: 'macro',
         catLabel: { kr: '거시 · I-O', en: 'Macro & I-O' },
         title: {
-          kr: '지역 경기종합지수 및 소상공인 조기경보 시스템',
-          en: 'Regional Composite Economic Index & Early Warning System'
+          kr: '전주시 경제동향 분석 연구: 경기동행종합지수(JCCI) 구축',
+          en: 'Jeonju Composite Coincident Index (JCCI) & Economic Fluctuation'
         },
         summary: {
-          kr: '지역 실물경제 흐름을 모니터링하는 동행·선행 경기종합지수 및 소상공인 생태계 조기경보 프레임워크.',
-          en: 'Coincident and leading composite economic indices paired with an early warning framework for local SME establishment dynamics.'
+          kr: '기초자치단체 단위 최초로 15개 월간 후보 지표를 검증하고 최적 5개 지표 기반 전주 경기동행종합지수(JR-기-2615)를 개발.',
+          en: 'First municipal-level composite coincident index (JCCI) constructed from 15 monthly indicators for Jeonju City (JR-기-2615).'
         },
         objective: {
-          kr: '국가 거시지표와 괴리가 발생하는 지역 실물경제의 국면 전환을 조기에 포착하고, 업종별 소상공인 폐업 위험을 선제적으로 감지하는 지역 경기종합지수 및 조기경보 체계 개발.',
-          en: 'Detect regional business cycle turning points early and monitor sector-specific SME closure risks through localized composite indices.'
+          kr: '광역 단위에 머물러 있던 지역 경기동행종합지수 표준 방법론을 기초자치단체(전주시)에 최초 적용하여, 지역 실물경제의 국면 전환과 변동성을 정량 모니터링하는 체계 구축.',
+          en: 'Apply standard regional business cycle methodology to a municipal economy (Jeonju City) to monitor real-time economic turning points and cyclical volatility.'
         },
         methodology: {
-          kr: 'X-13ARIMA-SEATS 계절조정 및 추세분해, 동행·선행 순환변동치 산출, 업종별 입지계수(LQ) 및 사업체 개·폐업 동태 추적 파이프라인.',
-          en: 'Seasonal adjustment and trend decomposition, coincident/leading cyclical component extraction, and sector-level Location Quotient (LQ) & establishment dynamics tracking.'
+          kr: 'IQR 이상치 검증, X-13ARIMA-SEATS 계절조정, HP 필터(λ=129,600) 추세·순환 분해, Bry-Boschan(BB) 전환점 추출 및 2×2 대안 모형(모델 1~4) 정합성 비교.',
+          en: 'IQR outlier detection, X-13ARIMA-SEATS seasonal adjustment, HP filter (λ=129,600), Bry-Boschan turning-point dating, and 2×2 model benchmarking.'
         },
         findings: {
           kr: [
-            '선행종합지수 순환변동치가 지역 실물경기 전환점을 평균 2~3분기 선행함을 확인',
-            '생활밀접 업종 내 과밀도(LQ > 1.5) 및 매출 변동성 기반 4단계 조기경보 신호 구현'
+            '공통 5개 지표(산업용 전력, 신규자동차등록, 취업건수, 수출, 아파트매매거래수) 기반 모델 3이 정점 시차(+3개월), 국면 일치도(0.663), 안정성(1.37개월)에서 최우수',
+            '2025년 이후 전국–전북–전주 동조화 회복 및 2026년 전주 동행순환변동치의 105선 향한 강한 반등 신호 포착'
           ],
           en: [
-            'Leading composite index demonstrated a 2–3 quarter lead time ahead of regional economic turning points',
-            'Implemented a 4-tier early warning signal combining sector concentration (LQ > 1.5) and revenue volatility'
+            'Model 3 (5 core indicators: industrial power, auto registrations, employment, exports, apt transactions) outperformed with +3m peak lag, 0.663 concordance, and 1.37m stability',
+            'Identified re-synchronization with national/provincial cycles in 2025 and a strong rebound toward 105 in 2026'
           ]
         },
-        stack: ['Python', 'statsmodels', 'matplotlib', 'Public OpenAPI'],
-        github: 'https://github.com/rx4econ-collab/regional-composite-index',
-        pdf: '#'
+        stack: ['Python', 'X-13ARIMA', 'HP Filter', 'Bry-Boschan', 'KOSTAT-CIS'],
+        github: 'https://github.com/rx4econ-collab/rx4econ-collab.github.io',
+        pdf: './reports/jeonju_economic_trends_2026_summary.pdf'
       },
-      {
         id: 3,
         category: 'econometrics',
         catLabel: { kr: '계량경제', en: 'Econometrics' },
